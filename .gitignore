@@ -8,4 +8,5 @@ __pycache__/
 *.pyc
 venv/
 .venv/
-Novo Documento de Texto.txt
+Novo Documento de Texto.txt.pytest_cache/
+config.ini

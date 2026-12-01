@@ -1,9 +1,12 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_all
+from PyInstaller.utils.hooks import collect_all, collect_submodules
 
+# Gerar o .exe (PowerShell, na pasta do projeto):  pyinstaller run_app.spec
+# O .exe fica em dist\run_app\ e procura arquivos_brutos\ e tabelas\
+# subindo as pastas até achar o projeto (ou use um config.ini).
 datas = [('app.py', '.')]
 binaries = []
-hiddenimports = []
+hiddenimports = collect_submodules('fretes') + ['openpyxl', 'gspread']
 tmp_ret = collect_all('streamlit')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
