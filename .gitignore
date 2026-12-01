@@ -1,0 +1,11 @@
+credenciais.json
+.env
+*.db
+*.xlsx
+build/
+dist/
+__pycache__/
+*.pyc
+venv/
+.venv/
+Novo Documento de Texto.txt
