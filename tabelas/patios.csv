@@ -1,0 +1,13 @@
+Pátio;Cidade na tabela CIA
+# Traduz o nome do pátio (como vem do sistema) para a "Cidade Destino" da tabela CIA.
+# Pátio que não está aqui é procurado na tabela pelo próprio nome (ex.: Bauru, Monte Mor).
+# Linhas começando com # são ignoradas. Para ativar uma, apague o # do começo.
+Guarulhos-Soldado;GUARULHOS
+Guarulhos-Externo;GUARULHOS
+Curitiba;SAO JOSE DOS PINHAIS
+Guatupê;SAO JOSE DOS PINHAIS
+# Pátios sem destino na tabela CIA. Confirme qual cidade usar antes de ativar:
+# Aricanduva;GUARULHOS
+# Vila Medeiros;GUARULHOS
+# Jaguaré;GUARULHOS
+# Campinas;MONTE MOR
