@@ -161,14 +161,6 @@ def _preparar(con: sqlite3.Connection) -> None:
         con.commit()
 
 
-def _hash_arquivo(caminho: Path) -> str:
-    h = hashlib.sha1()
-    with open(caminho, "rb") as f:
-        for bloco in iter(lambda: f.read(1 << 20), b""):
-            h.update(bloco)
-    return h.hexdigest()
-
-
 def listar_csvs(pasta: Path) -> list[Path]:
     """CSVs da pasta (ignora arquivos temporários do Excel '~$...')."""
     if not pasta.exists():
@@ -223,7 +215,8 @@ def atualizar(
             res.removidos.append(nome)
             avisar(f"- {nome}: saiu da pasta, dados removidos")
 
-        for nome, caminho in na_pasta.items():
+        total = len(na_pasta)
+        for i, (nome, caminho) in enumerate(na_pasta.items(), 1):
             info = caminho.stat()
             antigo = no_banco.get(nome)
             # Atalho: mesmo tamanho e mesma data de modificação = não mudou.
@@ -231,24 +224,32 @@ def atualizar(
             if antigo and antigo["tamanho"] == info.st_size and antigo["mtime"] == info.st_mtime:
                 res.sem_mudanca += 1
                 continue
-            h = _hash_arquivo(caminho)
+            avisar(f"Lendo {nome} ({i}/{total}, {info.st_size / 1e6:.0f} MB)...")
+            try:
+                dados = caminho.read_bytes()  # lê da rede UMA vez só
+            except OSError as e:
+                res.erros.append(f"{nome}: {e}")
+                avisar(f"! {nome}: {e}")
+                continue
+            h = hashlib.sha1(dados).hexdigest()
             if antigo and antigo["hash"] == h:  # só a data mudou (ex.: git pull)
                 con.execute("UPDATE arquivos SET mtime=? WHERE id=?", (info.st_mtime, antigo["id"]))
                 con.commit()
                 res.sem_mudanca += 1
                 continue
             try:
-                registros, rel = ler_csv(caminho)
-            except (ArquivoInvalido, OSError) as e:
+                registros, rel = ler_csv(caminho, dados)
+            except ArquivoInvalido as e:
                 res.erros.append(str(e))
                 avisar(f"! {e}")
                 continue
             _gravar_arquivo(con, nome, h, info, registros, antigo["id"] if antigo else None)
             res.novos.append(rel)
+            del dados
             avisar(f"+ {nome}: {rel.resumo()}")
 
         if res.mudou or forcar or not _tem_tabela(con, "remocoes"):
-            avisar("Consolidando...")
+            avisar("Consolidando (juntando os arquivos e somando os custos)...")
             con.executescript(_CONSOLIDAR)
             con.commit()
         res.total_remocoes = con.execute("SELECT COUNT(*) FROM remocoes").fetchone()[0]

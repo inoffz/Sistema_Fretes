@@ -125,11 +125,12 @@ def _registros(leitor) -> Iterator[tuple[int, list[str], bool]]:
         yield linha_pendente, pendente, reparado
 
 
-def ler_csv(caminho: Path) -> tuple[list[dict], Relatorio]:
-    """Lê um CSV bruto e devolve (lançamentos limpos, relatório)."""
+def ler_csv(caminho: Path, dados: bytes | None = None) -> tuple[list[dict], Relatorio]:
+    """Lê um CSV bruto e devolve (lançamentos limpos, relatório).
+    `dados`: conteúdo já lido (evita ler o arquivo da rede duas vezes)."""
     caminho = Path(caminho)
     rel = Relatorio(arquivo=caminho.name)
-    conteudo = decodificar(caminho.read_bytes())
+    conteudo = decodificar(dados if dados is not None else caminho.read_bytes())
 
     primeira_linha = conteudo.split("\n", 1)[0]
     separador = ";" if primeira_linha.count(";") >= primeira_linha.count(",") else ","
