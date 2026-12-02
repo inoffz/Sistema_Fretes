@@ -20,8 +20,15 @@ st.set_page_config(page_title="Auditoria de Fretes", page_icon="⚡", layout="wi
 
 def sincronizar(forcar: bool = False) -> None:
     """Importa planilhas novas/alteradas da pasta arquivos_brutos."""
-    with st.status("Verificando planilhas novas em arquivos_brutos...", expanded=forcar) as caixa:
-        r = atualizar(avisar=caixa.write, forcar=forcar)
+    with st.status("Verificando planilhas novas em arquivos_brutos...", expanded=True) as caixa:
+        st.caption("Na primeira vez lê todos os CSVs pela rede e pode levar alguns minutos. "
+                   "Depois, só os arquivos novos ou alterados são lidos.")
+
+        def avisar(msg: str) -> None:
+            caixa.write(msg)
+            print(msg, flush=True)  # aparece também na janela do PowerShell
+
+        r = atualizar(avisar=avisar, forcar=forcar)
         for erro in r.erros:
             st.warning(erro)
         if r.mudou or forcar:
