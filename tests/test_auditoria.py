@@ -110,7 +110,10 @@ def test_separar_origem():
     ("CG 160 FAN", "MOTO"), ("FZ25 250 FAZER FLEX", "MOTO"), ("NMAX 160", "MOTO"), ("XRE 300", "MOTO"),
     ("KATANA 125CC", "MOTO"), ("PEUGEOT 207 XR 1.4", "LEVE"), ("JETTA", "LEVE"), ("COBALT ELITE 1.8", "LEVE"),
     ("VOLVO XC 60 T-5", "LEVE"), ("C180CGI", "LEVE"), ("TRACKER MIDNIGHT", "LEVE"),
-    ("VOLVO FH 440 6X2", "PESADO"), ("CARGO 2428", "PESADO"), ("SEMI REBOQUE", "PESADO"), ("24.250", "PESADO"),
+    ("VOLVO FH 440 6X2", "PESADO"), ("LINHA R (2012 A 2019) R-440 - CABINE LEI", "PESADO"),
+    ("XF (2012 A 2020) 105 FTT 510", "PESADO"), ("XF 2.0 GTDI SPORT LUXURY", "LEVE"), ("TANQUE ELLFEN", "PESADO"),
+    ("CARGA SECA", "PESADO"), ("FH-460 GLOBETROTTER", "PESADO"), ("G 650 GS", "MOTO"), ("XT 660 R 660 CC", "MOTO"),
+    ("Strada Hard Working 1.4 - Cabine Simples", "LEVE"), ("HR-V EXL 1.8", "LEVE"), ("Range Rover Evoque P240", "LEVE"), ("CARGO 2428", "PESADO"), ("SEMI REBOQUE", "PESADO"), ("24.250", "PESADO"),
 ])
 def test_classificacao(modelo, tipo):
     assert classificar(modelo) == tipo

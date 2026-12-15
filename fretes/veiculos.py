@@ -27,7 +27,7 @@ _MOTO = [
     r"KATANA ?125", r"NINJA", r"Z ?\d{3,4}", r"ZX-?\d+\w*", r"VERSYS", r"VULCAN", r"KLX", r"ER-?6N",
     r"DAFRA", r"SHINERAY", r"HAOJUE", r"KASINSKI", r"TRAXX", r"SUNDOWN", r"HARLEY", r"DAVIDSON", r"DUCATI",
     r"TRIUMPH", r"KTM", r"DUKE", r"ROYAL ENFIELD", r"KIMCO", r"KYMCO", r"PIAGGIO", r"VESPA", r"BENELLI",
-    r"G ?310 ?(?:GS|R)", r"F ?\d{3} ?GS", r"R ?1\d{3} ?(?:GS|RT|R)", r"S ?1000 ?(?:RR|R|XR)", r"C ?400 ?[XG]T",
+    r"G ?310", r"G ?650 ?GS", r"XT ?\d{3}", r"F ?\d{3} ?(?:GS|R)", r"ZONTES", r"F ?\d{3} ?GS", r"R ?1\d{3} ?(?:GS|RT|R)", r"S ?1000 ?(?:RR|R|XR)", r"C ?400 ?[XG]T",
     r"JET ?\d{2,3}", r"SPEED ?(?:150|400|TRIPLE)", r"SPEED-150", r"NEXT ?\d{3}", r"APACHE", r"SMART ?\d{3}",
 ]
 
@@ -37,7 +37,7 @@ _PESADO = [
     r"SCANIA", r"IVECO", r"TECTOR", r"STRALIS", r"EUROCARGO", r"ATEGO", r"AXOR", r"ACTROS", r"ACCELO", r"ATRON",
     r"CONSTELLATION", r"WORKER", r"DELIVERY", r"CARGO ?\d{3,4}", r"FORD F[- ]?(?:4000|350|12000|14000)",
     r"VOLVO (?:FH|FM|NH|NL|VM|B ?\d+)", r"FH ?\d{2,3}", r"VM ?\d{3}", r"P ?\d{3}CB", r"[GPR] ?\d{3} ?[A-Z]?\d?X\d",
-    r"\d{2}[.-]\d{3}", r"MB ?L? ?\d{4}", r"L ?\d{4}", r"LS ?\d{4}", r"[68] ?X ?[246]T?", r"INDUSCAR", r"MARCOPOLO", r"BUSSCAR", r"COMIL", r"LIBRELATO", r"RANDON", r"FACCHINI", r"GUERRA",
+    r"\d{2}[.-]\d{3}", r"MB ?L? ?\d{4}", r"L ?\d{4}", r"LS ?\d{4}", r"[68] ?X ?[246]T?", r"LINHA [PGRS]", r"[PGRS]-\d{3}", r"[PGRS] ?1\d{2} ?[GHL]A", r"REBOCADOR", r"CABINE LEITO", r"DC1[123]", r"S-WAY", r"XF (?:\(|10\d|FT[ST])", r"CF (?:\(|FA[CS])", r"FH[- ]?1?\d{1,3}", r"FM[- ]\d{2,3}", r"FM \(", r"VM[- ]\d{3}", r"VM \(", r"CARGA SECA", r"TANQUE", r"GRANELEIRO", r"SIDER", r"BASCULANTE", r"CACAMBA", r"BAU FRIGORIFICO", r"PORTA CONTAINER", r"IMPLEMENTO", r"SEMI-?R?REB\.?\w*", r"BAU", r"CARROCERIA", r"INDUSCAR", r"MARCOPOLO", r"BUSSCAR", r"COMIL", r"LIBRELATO", r"RANDON", r"FACCHINI", r"GUERRA",
 ]
 
 _RE_MOTO = re.compile(r"\b(?:" + "|".join(_MOTO) + r")\b")
