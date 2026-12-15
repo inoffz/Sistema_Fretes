@@ -14,6 +14,7 @@ import streamlit.web.cli as stcli
 import fretes  # noqa: F401
 import fretes.auditoria  # noqa: F401
 import fretes.google_sheets  # noqa: F401
+import certifi  # noqa: F401
 import fretes.tabelas  # noqa: F401
 
 PORTA = 8501
